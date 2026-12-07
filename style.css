@@ -615,3 +615,38 @@ td small { color: var(--ink-2); }
 
 /* Filtres d'activités : ne jamais couper le texte des boutons */
 .chips .chip { flex: none; }
+
+/* ---------------- À propos ---------------- */
+.about-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+.about-title { font-family: var(--display); font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.05; margin-bottom: .6rem; }
+.about-lead { font-size: 1.12rem; font-weight: 700; color: var(--sky-700); margin-bottom: .8rem; }
+.about-grid p { color: var(--ink-2); margin-bottom: .8rem; }
+.about-grid .btn { margin-top: .6rem; }
+.about-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.about-card { background: var(--sky-50); border: 1px solid var(--line); border-radius: var(--r); padding: 1.2rem; }
+.about-card strong { display: block; font-family: var(--display); font-size: 1.45rem; color: var(--ink); margin-bottom: .3rem; }
+.about-card p { font-size: .9rem; margin: 0 !important; }
+
+/* ---------------- Questions fréquentes ---------------- */
+.faq-wrap { max-width: 860px; }
+.faq-list { display: grid; gap: .7rem; }
+.faq-item { background: var(--white); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-sm); }
+.faq-item summary { cursor: pointer; list-style: none; padding: 1rem 3rem 1rem 1.2rem; font-weight: 700; position: relative; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; position: absolute; right: 1.1rem; top: 50%; transform: translateY(-50%); font-size: 1.4rem; color: var(--sky-600); font-weight: 600; }
+.faq-item[open] summary::after { content: "−"; }
+.faq-item p { padding: 0 1.2rem 1.1rem; color: var(--ink-2); }
+
+/* Lien « confidentialité » du pied de page */
+.footer-link { background: none; border: 0; padding: .15rem 0; color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.footer-link:hover { color: var(--sky-700); text-decoration: underline; }
+.privacy h4 { font-size: 1rem; margin: 1rem 0 .3rem; }
+.privacy p, .privacy li { font-size: .92rem; color: var(--ink-2); }
+.privacy ul { padding-left: 1.2rem; display: grid; gap: .25rem; }
+
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .about-cards { grid-template-columns: 1fr; }
+}

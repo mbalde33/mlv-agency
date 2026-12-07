@@ -137,7 +137,7 @@
   // Surligne la section visible dans le menu (page d'accueil)
   function setupScrollSpy() {
     if (!('IntersectionObserver' in window)) return;
-    const ids = ['destinations', 'experiences', 'packs', 'prestations', 'hebergements', 'devis', 'contact'];
+    const ids = ['destinations', 'experiences', 'packs', 'prestations', 'hebergements', 'devis', 'apropos', 'faq', 'contact'];
     const spy = new IntersectionObserver(entries => {
       if (!$('#view-catalog').classList.contains('active')) return;
       entries.forEach(e => {
@@ -998,6 +998,7 @@
       case 'apply-promo': applyPromo(); break;
       case 'pay': openCheckout(); break;
       case 'whatsapp': sendWhatsApp(); break;
+      case 'privacy': $('#media-modal-content').innerHTML = T('privacyHtml'); openModal('media-modal'); break;
       case 'reset':
         // Confirmation en deux clics (confirm() est bloqué dans certains navigateurs intégrés)
         if (el.dataset.armed !== '1') {
