@@ -472,7 +472,7 @@ td small { color: var(--ink-2); }
 
 /* ---------------- Pied de page ---------------- */
 .footer { background: #dff1fc; border-top: 1px solid var(--line-2); padding: 3rem 0 6rem; color: var(--ink-2); font-size: .92rem; }
-.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2rem; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; }
 .footer-grid > div { display: flex; flex-direction: column; gap: .45rem; align-items: flex-start; }
 .footer-grid a:not(.btn) { text-decoration: none; padding: .15rem 0; }
 .footer-grid a:not(.btn):hover { color: var(--sky-700); }

@@ -40,7 +40,9 @@
   const priceTxt = a => (a.from ? 'dès ' : '') + eur(a.price);
   const icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ICONS.chat}</svg>`;
 
-  const ROUTES = { 'espace-client': 'client', 'proprietaires': 'partner', 'admin': 'admin' };
+  // Espaces désactivés tant qu'il n'y a pas de base de données : passer à true pour les réactiver
+  const SPACES_ON = false;
+  const ROUTES = SPACES_ON ? { 'espace-client': 'client', 'proprietaires': 'partner', 'admin': 'admin' } : {};
 
   const today = () => localDate();
   const findLodging = id => S().lodgings.find(l => l.id === id) || null;

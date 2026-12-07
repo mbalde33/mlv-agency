@@ -33,7 +33,8 @@
         <a href="#devis" class="menu-link" data-i18n="navQuote">Devis</a>
         <a href="#contact" class="menu-link" data-i18n="navContact">Contact</a>
 
-        <div class="menu-drop">
+        <!-- Espaces client / propriétaires / admin : désactivés tant qu'il n'y a pas de base de données -->
+        <div class="menu-drop" hidden>
           <button class="menu-link drop-toggle" type="button" aria-expanded="false" aria-controls="drop-spaces">
             <span data-i18n="navSpaces">Mon espace</span>
             <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
@@ -56,7 +57,7 @@
           <button class="lang-btn" data-action="lang" data-lang="en">EN</button>
           <button class="lang-btn" data-action="lang" data-lang="es">ES</button>
         </div>
-        <a href="#devis" class="btn btn-primary btn-cta" data-i18n="navBook">Réserver</a>
+        <a href="#devis" class="btn btn-primary btn-cta" data-i18n="navBook">Mon devis</a>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
           <span></span><span></span><span></span>
         </button>
@@ -215,7 +216,7 @@
         <div class="wrap">
           <header class="sec-head">
             <h2 data-i18n="secCalc">Votre devis en direct</h2>
-            <p>Activités, logement et prestations : votre total en direct, puis réservez ou envoyez la demande sur WhatsApp.</p>
+            <p>Activités, logement et prestations : votre total en direct, puis recevez votre devis sur WhatsApp en un clic.</p>
           </header>
 
           <div class="calc-layout">
@@ -273,12 +274,12 @@
                 <div class="s-line disc" id="r-longstay" hidden><dt>Long séjour <span id="s-longstay-pct"></span></dt><dd id="s-longstay">−0 €</dd></div>
                 <div class="s-line disc" id="r-promo" hidden><dt>Code <span id="s-promo-code"></span></dt><dd id="s-promo-val">−0 €</dd></div>
               </dl>
-              <div class="s-total"><span>Total TTC</span><strong id="s-total">0 €</strong></div>
+              <div class="s-total"><span>Total estimé</span><strong id="s-total">0 €</strong></div>
               <div class="pay-actions">
-                <button class="btn btn-primary btn-lg full-w" id="btn-pay" data-action="pay" data-i18n="payCard">Réserver et payer</button>
-                <button class="btn btn-wa full-w" data-action="whatsapp" data-i18n="payWa">Recevoir ce devis sur WhatsApp</button>
+                <button class="btn btn-primary btn-lg full-w" id="btn-pay" data-action="pay" data-i18n="payCard" hidden>Réserver et payer</button>
+                <button class="btn btn-wa btn-lg full-w" data-action="whatsapp" data-i18n="payWa">Recevoir ce devis sur WhatsApp</button>
               </div>
-              <p class="secure">🔒 Paiement sécurisé · aucune donnée bancaire sur notre site</p>
+              <p class="secure">Gratuit et sans engagement · réponse rapide de notre équipe francophone</p>
             </aside>
           </div>
         </div>
@@ -461,7 +462,7 @@
         <a href="#hebergements">Logements</a>
         <a href="#devis">Devis en ligne</a>
       </div>
-      <div>
+      <div hidden>
         <p class="footer-title">Espaces</p>
         <a href="#espace-client">Espace client</a>
         <a href="#proprietaires">Devenir partenaire</a>
