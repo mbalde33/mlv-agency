@@ -250,7 +250,7 @@ input[type="checkbox"] { width: 18px; height: 18px; min-height: 0; accent-color:
 }
 .dest-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .dest-card .media { height: 160px; }
-.dest-card .media svg { width: 100%; height: 100%; }
+.dest-card .media svg, .dest-card .media img { width: 100%; height: 100%; object-fit: cover; }
 .dest-body { padding: 1rem 1.1rem 1.15rem; }
 .dest-body h3 { font-family: var(--display); font-size: 1.6rem; line-height: 1.1; }
 .dest-body p { font-size: .88rem; color: var(--ink-2); margin: .3rem 0 .6rem; }
@@ -330,7 +330,7 @@ input[type="checkbox"] { width: 18px; height: 18px; min-height: 0; accent-color:
 .pack-orange { --p: #ea580c; } .pack-pink { --p: #db2777; } .pack-navy { --p: #13315c; }
 .pack.selected { box-shadow: 0 0 0 4px var(--sun), var(--shadow); }
 .pack-media { height: 140px; }
-.pack-media svg { width: 100%; height: 100%; }
+.pack-media svg, .pack-media img { width: 100%; height: 100%; object-fit: cover; }
 .pack-body { display: flex; flex-direction: column; gap: .45rem; padding: 1.1rem 1.15rem 1.25rem; flex: 1; }
 .pack h3 { font-family: var(--display); font-size: 1.85rem; line-height: 1; color: var(--p); }
 .pack-tag { font-weight: 700; color: var(--ink-2); font-size: .9rem; }
@@ -573,3 +573,10 @@ td small { color: var(--ink-2); }
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }
 
+
+/* Photos des prestations et mention sur les logements */
+.svc { position: relative; overflow: hidden; }
+.svc-photo { width: calc(100% + 2.6rem); max-width: none; height: 150px; object-fit: cover; margin: -1.3rem -1.3rem .3rem; }
+.svc-photo + .svc-ico { margin-top: -2.6rem; margin-left: .2rem; box-shadow: 0 0 0 4px var(--white); position: relative; }
+.photo-note { position: absolute; right: .6rem; bottom: .6rem; z-index: 1; padding: .15rem .5rem; border-radius: 999px; background: rgba(13, 42, 66, .6); color: #fff; font-size: .7rem; font-weight: 600; }
+.stage img { width: 100%; height: 100%; object-fit: cover; }

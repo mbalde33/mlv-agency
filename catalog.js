@@ -45,10 +45,10 @@
 
   // Cartes de la section « Destinations » (cat = catégorie d'activités liée)
   const DEST_CARDS = [
-    { name: 'Carthagène des Indes', scene: 'colonial', cat: 'Carthagène', line: 'Vieille ville, îles, beach clubs, jetcar et tours à moto' },
-    { name: 'Santa Marta', scene: 'sierra', cat: 'Santa Marta', line: 'Parc Tayrona, Palomino, Minca : entre mer et montagne' },
-    { name: 'Medellín & Guatapé', scene: 'hills', cat: 'Medellín & Guatapé', line: 'Comuna 13, parapente, et le rocher d’El Peñol' },
-    { name: 'Cali & Barranquilla', scene: 'tower', cat: null, line: 'Chauffeur, traduction et logement sur demande' }
+    { name: 'Carthagène des Indes', scene: 'colonial', photo: 'images/lieu-colonial.jpg', cat: 'Carthagène', line: 'Vieille ville, îles, beach clubs, jetcar et tours à moto' },
+    { name: 'Santa Marta', scene: 'sierra', photo: 'images/act-17.jpg', cat: 'Santa Marta', line: 'Parc Tayrona, Palomino, Minca : entre mer et montagne' },
+    { name: 'Medellín & Guatapé', scene: 'hills', photo: 'images/lieu-medellin.jpg', cat: 'Medellín & Guatapé', line: 'Comuna 13, parapente, et le rocher d’El Peñol' },
+    { name: 'Cali & Barranquilla', scene: 'tower', photo: 'images/svc-chauffeur.jpg', cat: null, line: 'Chauffeur, traduction et logement sur demande' }
   ];
 
   // Catégories affichées dans la grille d'activités (les packs ont leur propre section)
@@ -63,12 +63,12 @@
 
   // Prestations de conciergerie : tarif sur devis (price: null)
   const SERVICES = [
-    { id: 'traduction', label: 'Accompagnement & traduction', icon: 'chat', price: null, desc: 'Un interprète à vos côtés pour vos échanges en français, espagnol et plus.' },
-    { id: 'chauffeur', label: 'Chauffeur privé', icon: 'car', price: null, desc: 'Un chauffeur à disposition pour vos déplacements, en toute sécurité.' },
-    { id: 'aeroport', label: 'Accompagnement à l’aéroport', icon: 'plane', price: null, desc: 'Accueil à l’arrivée ou accompagnement au départ, sans stress.' },
-    { id: 'logement', label: 'Recherche d’appartement', icon: 'home', price: null, desc: 'Nous trouvons et réservons le logement idéal au meilleur prix.' },
-    { id: 'coiffeur', label: 'Rendez-vous coiffeur', icon: 'scissors', price: null, desc: 'Une coupe ou un soin dans les meilleurs salons de la ville.' },
-    { id: 'tatoueur', label: 'Rendez-vous tatoueur', icon: 'pen', price: null, desc: 'Votre projet réalisé par des tatoueurs reconnus.' }
+    { id: 'traduction', photo: 'images/svc-traduction.jpg', label: 'Accompagnement & traduction', icon: 'chat', price: null, desc: 'Un interprète à vos côtés pour vos échanges en français, espagnol et plus.' },
+    { id: 'chauffeur', photo: 'images/svc-chauffeur.jpg', label: 'Chauffeur privé', icon: 'car', price: null, desc: 'Un chauffeur à disposition pour vos déplacements, en toute sécurité.' },
+    { id: 'aeroport', photo: 'images/svc-aeroport.jpg', label: 'Accompagnement à l’aéroport', icon: 'plane', price: null, desc: 'Accueil à l’arrivée ou accompagnement au départ, sans stress.' },
+    { id: 'logement', photo: 'images/svc-logement.jpg', label: 'Recherche d’appartement', icon: 'home', price: null, desc: 'Nous trouvons et réservons le logement idéal au meilleur prix.' },
+    { id: 'coiffeur', photo: 'images/svc-coiffeur.jpg', label: 'Rendez-vous coiffeur', icon: 'scissors', price: null, desc: 'Une coupe ou un soin dans les meilleurs salons de la ville.' },
+    { id: 'tatoueur', photo: 'images/svc-tatoueur.jpg', label: 'Rendez-vous tatoueur', icon: 'pen', price: null, desc: 'Votre projet réalisé par des tatoueurs reconnus.' }
   ];
   const VIP_OPTIONS = SERVICES; // nom gardé pour l'API
 
@@ -79,7 +79,7 @@
   // À remplacer par de vrais avis clients avant la mise en ligne.
   const LODGINGS = [
     {
-      id: 'L1', scene: 'colonial', title: 'Villa Coloniale Santa Clara', dest: 'Carthagène', price: 590, capacity: 10, alt: false,
+      id: 'L1', photo: 'images/lieu-colonial.jpg', scene: 'colonial', title: 'Villa Coloniale Santa Clara', dest: 'Carthagène', price: 590, capacity: 10, alt: false,
       specs: '5 chambres • Piscine privée & Rooftop',
       desc: 'Demeure coloniale d’exception dans le centre historique fortifié avec piscine intérieure, jacuzzi sur toit et personnel de maison.',
       photos: [
@@ -94,7 +94,7 @@
       ]
     },
     {
-      id: 'L2', scene: 'tower', title: 'Penthouse Bocagrande Horizon', dest: 'Carthagène', price: 380, capacity: 6, alt: true,
+      id: 'L2', photo: 'images/lieu-skyline.jpg', scene: 'tower', title: 'Penthouse Bocagrande Horizon', dest: 'Carthagène', price: 380, capacity: 6, alt: true,
       specs: '3 chambres • Vue Mer 270° & Plage',
       desc: 'Penthouse moderne en front de mer avec terrasse panoramique, piscine à débordement dans la résidence et sécurité 24/7.',
       photos: [
@@ -108,7 +108,7 @@
       ]
     },
     {
-      id: 'L3', scene: 'hills', title: 'Villa Provenza Sky & Pool', dest: 'Medellín', price: 520, capacity: 8, alt: true,
+      id: 'L3', photo: 'images/lieu-medellin.jpg', scene: 'hills', title: 'Villa Provenza Sky & Pool', dest: 'Medellín', price: 520, capacity: 8, alt: true,
       specs: '4 chambres • Piscine Chauffée & Vue Vallée',
       desc: 'Villa d’architecte sur les hauteurs d’El Poblado à 3 min de Provenza, piscine chauffée, cinéma privé et conciergerie.',
       photos: [
@@ -122,7 +122,7 @@
       ]
     },
     {
-      id: 'L4', scene: 'loft', title: 'Loft Design El Poblado', dest: 'Medellín', price: 210, capacity: 4, alt: false,
+      id: 'L4', photo: 'images/svc-logement.jpg', scene: 'loft', title: 'Loft Design El Poblado', dest: 'Medellín', price: 210, capacity: 4, alt: false,
       specs: '2 chambres • Jacuzzi Privé & Fibre',
       desc: 'Loft contemporain tout équipé au cœur du quartier chic d’El Poblado avec jacuzzi extérieur privé et vue verdure.',
       photos: [
@@ -135,7 +135,7 @@
       ]
     },
     {
-      id: 'L5', scene: 'island', title: 'Villa Privée Isla Grande', dest: 'Îles du Rosaire', price: 780, capacity: 12, alt: true,
+      id: 'L5', photo: 'images/act-6.jpg', scene: 'island', title: 'Villa Privée Isla Grande', dest: 'Îles du Rosaire', price: 780, capacity: 12, alt: true,
       specs: '6 chambres • Ponton & Plage Privée',
       desc: 'Propriété insulaire privée entourée d’eaux cristallines avec ponton privé, chef cuisinier, kayaks et personnel dédié.',
       photos: [
@@ -148,7 +148,7 @@
       ]
     },
     {
-      id: 'L6', scene: 'lake', title: 'Chalet Panoramique El Peñol', dest: 'Guatapé', price: 340, capacity: 6, alt: false,
+      id: 'L6', photo: 'images/lieu-guatape.jpg', scene: 'lake', title: 'Chalet Panoramique El Peñol', dest: 'Guatapé', price: 340, capacity: 6, alt: false,
       specs: '3 chambres • Vue Lac & Rocher',
       desc: 'Chalet verre et bois face à la lagune de Guatapé avec filet suspendu, brasero extérieur et accès privé au lac.',
       photos: [
@@ -175,21 +175,21 @@
     { id: 6, photo: 'images/act-6.jpg', cat: 'Carthagène', scene: 'island', dest: 'Îles du Rosaire', price: 120, title: 'Wala Beach Club', desc: 'Cocktail de bienvenue, serviette, piscine et DJ. Jet-ski disponible en supplément.' },
     { id: 7, photo: 'images/act-7.jpg', cat: 'Carthagène', scene: 'island', dest: 'Tierra Bomba', price: 50, title: 'Tierra Bomba · Apple Beach', desc: 'Transport et repas complet, cocktail de bienvenue, lit et installations privés.' },
     { id: 8, photo: 'images/act-8.jpg', cat: 'Carthagène', scene: 'island', dest: 'Bora Bora Beach Club', price: 120, title: 'Bora Bora Beach Club', desc: 'Formule VIP : 45 min de bateau, lit et cocktail de bienvenue.' },
-    { id: 13, cat: 'Carthagène', scene: 'island', dest: 'Punta Arena', price: 50, title: 'Île de Punta Arena', desc: 'Transport et repas complet sur une plage de sable blanc face à Carthagène.' },
+    { id: 13, photo: 'images/act-3.jpg', cat: 'Carthagène', scene: 'island', dest: 'Punta Arena', price: 50, title: 'Île de Punta Arena', desc: 'Transport et repas complet sur une plage de sable blanc face à Carthagène.' },
     { id: 9, photo: 'images/act-9.jpg', cat: 'Carthagène', scene: 'island', dest: 'Tierra Bomba', price: 150, title: 'Tour de quad à Tierra Bomba', desc: '1 heure de balade en quad sur l’île, transport en bateau compris.' },
     { id: 10, photo: 'images/act-10.jpg', cat: 'Carthagène', scene: 'island', dest: 'Carthagène', price: 120, title: 'Makani Beach Club', desc: 'Journée beach club, transport en bateau compris.' },
     { id: 11, photo: 'images/act-11.jpg', cat: 'Carthagène', scene: 'island', dest: 'Carthagène', price: 100, title: 'Île des Pirates', desc: 'Transport et repas compris, île avec banc de sable.' },
     { id: 12, photo: 'images/act-12.jpg', cat: 'Carthagène', scene: 'colonial', dest: 'Carthagène', price: 30, title: 'Visite des musées & du fort', desc: 'Histoire de la vieille ville et visite du fort de Carthagène des Indes.' },
-    { id: 14, cat: 'Carthagène', scene: 'sierra', dest: 'Carthagène · le dimanche', price: 30, from: true, title: 'Stand de tir en plein air', desc: 'Uniquement le dimanche. Instructeurs professionnels, pratique sportive, équipement inclus.' },
-    { id: 15, cat: 'Carthagène', scene: 'tower', dest: 'Baie de Carthagène', price: 55, perGroup: true, unit: 'jetcar', cop: '240 000 COP', title: 'Jetcar · 20 minutes', desc: 'Pilotez une voiture-jet dans la baie de Carthagène. Réservation obligatoire.' },
-    { id: 16, cat: 'Carthagène', scene: 'tower', dest: 'Baie de Carthagène', price: 100, perGroup: true, unit: 'jetcar', cop: '435 000 COP', title: 'Jetcar · 40 minutes', desc: 'La version longue pour profiter de la baie et des remparts vus de la mer.' },
+    { id: 14, photo: 'images/act-43.jpg', cat: 'Carthagène', scene: 'sierra', dest: 'Carthagène · le dimanche', price: 30, from: true, title: 'Stand de tir en plein air', desc: 'Uniquement le dimanche. Instructeurs professionnels, pratique sportive, équipement inclus.' },
+    { id: 15, photo: 'images/svc-excursions.jpg', cat: 'Carthagène', scene: 'tower', dest: 'Baie de Carthagène', price: 55, perGroup: true, unit: 'jetcar', cop: '240 000 COP', title: 'Jetcar · 20 minutes', desc: 'Pilotez une voiture-jet dans la baie de Carthagène. Réservation obligatoire.' },
+    { id: 16, photo: 'images/svc-excursions.jpg', cat: 'Carthagène', scene: 'tower', dest: 'Baie de Carthagène', price: 100, perGroup: true, unit: 'jetcar', cop: '435 000 COP', title: 'Jetcar · 40 minutes', desc: 'La version longue pour profiter de la baie et des remparts vus de la mer.' },
 
     // ---------- Moto Adventures (Carthagène, guidés en français) ----------
-    { id: 30, cat: 'Moto Adventures', scene: 'colonial', dest: 'Palenque · 6 à 7 h', price: 64, unit: 'moto', cop: '280 000 COP', title: 'Moto · Route de la liberté (Palenque)', desc: 'Immersion culturelle : village authentique, musique et danse, artisanat, nature tropicale.' },
-    { id: 31, cat: 'Moto Adventures', scene: 'sierra', dest: 'El Totumo · 5 à 6 h', price: 57, unit: 'moto', cop: '250 000 COP', title: 'Moto · Volcan El Totumo & mer rose', desc: 'Bain de boue au volcan, salines de Galerazamba, flottaison dans la mer rose et plages.' },
-    { id: 32, cat: 'Moto Adventures', scene: 'island', dest: 'Playa Blanca · 6 à 7 h', price: 57, unit: 'moto', cop: '250 000 COP', title: 'Moto · Isla Barú & Playa Blanca', desc: 'Eaux turquoise, sable blanc, baignade et détente.' },
-    { id: 33, cat: 'Moto Adventures', scene: 'colonial', dest: 'Carthagène · 3 h', price: 27, unit: 'moto', cop: '120 000 COP', title: 'Moto · Les essentiels de Carthagène', desc: 'La Popa, château San Felipe, Getsemaní, lettres géantes et Bocagrande.' },
-    { id: 34, cat: 'Moto Adventures', scene: 'tower', dest: 'Crespo & La Boquilla · 4 h', price: 16, unit: 'moto', cop: '70 000 COP', title: 'Moto · Coucher de soleil', desc: 'Route en bord de mer, ambiance locale, street food. Snacks et boissons inclus.' },
+    { id: 30, photo: 'images/act-23.jpg', cat: 'Moto Adventures', scene: 'colonial', dest: 'Palenque · 6 à 7 h', price: 64, unit: 'moto', cop: '280 000 COP', title: 'Moto · Route de la liberté (Palenque)', desc: 'Immersion culturelle : village authentique, musique et danse, artisanat, nature tropicale.' },
+    { id: 31, photo: 'images/act-23.jpg', cat: 'Moto Adventures', scene: 'sierra', dest: 'El Totumo · 5 à 6 h', price: 57, unit: 'moto', cop: '250 000 COP', title: 'Moto · Volcan El Totumo & mer rose', desc: 'Bain de boue au volcan, salines de Galerazamba, flottaison dans la mer rose et plages.' },
+    { id: 32, photo: 'images/act-3.jpg', cat: 'Moto Adventures', scene: 'island', dest: 'Playa Blanca · 6 à 7 h', price: 57, unit: 'moto', cop: '250 000 COP', title: 'Moto · Isla Barú & Playa Blanca', desc: 'Eaux turquoise, sable blanc, baignade et détente.' },
+    { id: 33, photo: 'images/act-2.jpg', cat: 'Moto Adventures', scene: 'colonial', dest: 'Carthagène · 3 h', price: 27, unit: 'moto', cop: '120 000 COP', title: 'Moto · Les essentiels de Carthagène', desc: 'La Popa, château San Felipe, Getsemaní, lettres géantes et Bocagrande.' },
+    { id: 34, photo: 'images/act-23.jpg', cat: 'Moto Adventures', scene: 'tower', dest: 'Crespo & La Boquilla · 4 h', price: 16, unit: 'moto', cop: '70 000 COP', title: 'Moto · Coucher de soleil', desc: 'Route en bord de mer, ambiance locale, street food. Snacks et boissons inclus.' },
 
     // ---------- Santa Marta ----------
     { id: 17, photo: 'images/act-17.jpg', cat: 'Santa Marta', scene: 'sierra', dest: 'Parc Tayrona', price: 100, title: 'Parc Tayrona · journée complète', desc: 'Plage privée, balade à cheval, repas sur place, jus naturels avec les communautés locales, randonnée d’1 h et guide francophone.' },
@@ -214,13 +214,13 @@
     { id: 50, photo: 'images/act-50.jpg', cat: 'Medellín & Guatapé', scene: 'hills', dest: 'Medellín', price: 50, title: 'Visite de la ville de Medellín', desc: 'Centre-ville, place Botero, Mirador El Cielo, jardin botanique, téléphérique et dégustation.' },
 
     // ---------- Packs séjour 2 semaines (octobre → janvier) ----------
-    { id: 60, cat: 'Packs 2 semaines', pack: 'teal', scene: 'colonial', dest: 'Carthagène & Medellín', price: 1090, title: 'Pack Découverte', tagline: 'Culture & histoire', note: 'Parfait pour une première immersion',
+    { id: 60, photo: 'images/act-2.jpg', cat: 'Packs 2 semaines', pack: 'teal', scene: 'colonial', dest: 'Carthagène & Medellín', price: 1090, title: 'Pack Découverte', tagline: 'Culture & histoire', note: 'Parfait pour une première immersion',
       includes: ['Carthagène des Indes : centre historique et forteresse', 'Excursion à la plage de Barú', 'Medellín : street art, culture et histoire', 'Balade dans le quartier de Getsemaní', 'Soirées locales et ambiance colombienne'], desc: '14 jours pour découvrir la Colombie, culture et histoire.' },
-    { id: 61, cat: 'Packs 2 semaines', pack: 'orange', scene: 'sierra', dest: 'Cocora, Ciudad Perdida…', price: 1390, title: 'Pack Aventure', tagline: 'Nature & sensations', note: 'Pour les amoureux de nature et de sensations',
+    { id: 61, photo: 'images/act-17.jpg', cat: 'Packs 2 semaines', pack: 'orange', scene: 'sierra', dest: 'Cocora, Ciudad Perdida…', price: 1390, title: 'Pack Aventure', tagline: 'Nature & sensations', note: 'Pour les amoureux de nature et de sensations',
       includes: ['Trek dans la vallée de Cocora', 'Visite d’une finca de café avec dégustation', 'Excursion à la Ciudad Perdida (selon niveau)', 'Rafting ou tubing', 'Baignade dans les cascades', 'Rencontre avec les communautés locales'], desc: '14 jours de nature et d’aventure.' },
-    { id: 62, cat: 'Packs 2 semaines', pack: 'pink', scene: 'island', dest: 'Tayrona, Rosaire, Medellín', price: 1790, title: 'Pack Premium', tagline: 'Luxe & évasion', note: 'Le parfait équilibre entre découverte et détente',
+    { id: 62, photo: 'images/act-6.jpg', cat: 'Packs 2 semaines', pack: 'pink', scene: 'island', dest: 'Tayrona, Rosaire, Medellín', price: 1790, title: 'Pack Premium', tagline: 'Luxe & évasion', note: 'Le parfait équilibre entre découverte et détente',
       includes: ['Séjour à Tayrona, plage et nature', 'Excursion aux îles du Rosaire', 'Medellín et Guatapé, village coloré', 'Expérience culinaire, plats typiques', 'Soirée salsa et ambiance locale', 'Activités bien-être : yoga, spa, plage'], desc: '14 jours entre découverte et détente.' },
-    { id: 63, cat: 'Packs 2 semaines', pack: 'navy', scene: 'hills', dest: 'Sur mesure', price: 2490, title: 'Pack VIP', tagline: 'Exclusivité & prestige', note: 'Un séjour d’exception, 100 % personnalisé',
+    { id: 63, photo: 'images/act-5.jpg', cat: 'Packs 2 semaines', pack: 'navy', scene: 'hills', dest: 'Sur mesure', price: 2490, title: 'Pack VIP', tagline: 'Exclusivité & prestige', note: 'Un séjour d’exception, 100 % personnalisé',
       includes: ['Villa privée avec piscine (ou hôtel 5★)', 'Service de conciergerie sur place', 'Excursions privées : îles, nature, ville', 'Chef cuisinier, cuisine typique et internationale', 'Guide francophone dédié', 'Expériences sur mesure, sur demande'], desc: '14 jours d’exception, entièrement personnalisés.' }
   ];
 

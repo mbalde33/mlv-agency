@@ -57,7 +57,7 @@
   }
 
   function lodgingVisual(l) {
-    if (l.photo) return `<img src="${esc(l.photo)}" alt="${esc(l.title)}" loading="lazy" />`;
+    if (l.photo) return `<img src="${esc(l.photo)}" alt="${esc(l.title)}" loading="lazy" /><span class="photo-note">Photo d'illustration</span>`;
     return scenes.scene(l.scene || destScene(l.dest), esc(l.title));
   }
 
@@ -159,7 +159,7 @@
       const n = d.cat ? catalogActs().filter(a => a.cat === d.cat || (d.cat === 'Carthagène' && a.cat === 'Moto Adventures')).length : 0;
       return `
         <button class="dest-card" data-action="dest" data-cat="${esc(d.cat || '')}">
-          <div class="media">${scenes.scene(d.scene, esc(d.name))}</div>
+          <div class="media">${d.photo ? `<img src="${esc(d.photo)}" alt="${esc(d.name)}" loading="lazy" />` : scenes.scene(d.scene, esc(d.name))}</div>
           <div class="dest-body">
             <h3>${esc(d.name)}</h3>
             <p>${esc(d.line)}</p>
@@ -177,7 +177,7 @@
       const sel = ui.selectedActIds.includes(a.id);
       return `
         <article class="pack pack-${esc(a.pack || 'teal')} ${sel ? 'selected' : ''}">
-          <div class="pack-media">${scenes.scene(a.scene || 'colonial', esc(a.title))}</div>
+          <div class="pack-media">${a.photo ? `<img src="${esc(a.photo)}" alt="${esc(a.title)}" loading="lazy" />` : scenes.scene(a.scene || 'colonial', esc(a.title))}</div>
           <div class="pack-body">
             <h3>${esc(a.title)}</h3>
             <p class="pack-tag">${esc(a.tagline || '')}</p>
@@ -197,6 +197,7 @@
       const on = chosen.includes(v.id);
       return `
         <article class="svc ${on ? 'on' : ''}">
+          ${v.photo ? `<img class="svc-photo" src="${esc(v.photo)}" alt="${esc(v.label)}" loading="lazy" />` : ''}
           <span class="svc-ico">${icon(v.icon)}</span>
           <h3>${esc(v.label)}</h3>
           <p>${esc(v.desc)}</p>
@@ -205,6 +206,7 @@
     }).join('');
     const excursions = `
       <article class="svc">
+        <img class="svc-photo" src="images/svc-excursions.jpg" alt="Excursions" loading="lazy" />
         <span class="svc-ico">${icon('camera')}</span>
         <h3>Excursions</h3>
         <p>Plages, îles, culture et aventure : ${catalogActs().length} activités réservables en ligne.</p>
@@ -320,7 +322,8 @@
     const photos = l.photos;
     const i = ui.lightbox.index;
     const p = photos[i];
-    const visual = p.src ? `<img src="${esc(p.src)}" alt="${esc(p.title)}" />` : scenes.scene(l.scene || destScene(l.dest), esc(p.title));
+    const src = p.src || (i === 0 ? l.photo : '');
+    const visual = src ? `<img src="${esc(src)}" alt="${esc(p.title)}" />` : scenes.scene(l.scene || destScene(l.dest), esc(p.title));
     $('#media-modal-content').innerHTML = `
       <h3 class="modal-title">${esc(l.title)}</h3>
       <figure class="stage">${visual}<figcaption>${esc(p.title)}</figcaption></figure>
