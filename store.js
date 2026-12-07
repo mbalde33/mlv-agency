@@ -10,7 +10,7 @@
   window.MLV = window.MLV || {};
   const { catalog } = window.MLV;
 
-  const KEY = 'mlv-agency-v5';
+  const KEY = 'mlv-agency-v6';
   const PENDING_KEY = 'mlv-agency-pending-checkout';
   const clone = o => JSON.parse(JSON.stringify(o));
 

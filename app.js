@@ -241,7 +241,7 @@
     if (!a) { box.hidden = true; return; }
     const sel = ui.selectedActIds.includes(a.id);
     box.innerHTML = `
-      <div class="media">${scenes.scene(a.scene || 'island', esc(a.title))}<span class="tag">Coup de cœur</span></div>
+      <div class="media">${a.photo ? `<img src="${esc(a.photo)}" alt="${esc(a.title)}" />` : scenes.scene(a.scene || 'island', esc(a.title))}<span class="tag">Coup de cœur</span></div>
       <div class="body">
         <h2>${esc(a.title)}</h2>
         <p>${esc(a.desc)}</p>
