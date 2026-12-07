@@ -75,7 +75,7 @@
     <div class="hero-slides" id="hero-slides" aria-hidden="true"></div>
     <div class="hero-top">
     <div class="hero-copy">
-      <p class="eyebrow">Cartagena · Santa Marta · Medellín · Cali · Barranquilla</p>
+      <p data-i18n="eyebrow" class="eyebrow">Cartagena · Santa Marta · Medellín · Cali · Barranquilla</p>
       <h1 data-i18n="heroTitle">Voyagez, explorez, profitez… <em>en toute sérénité</em></h1>
       <p class="hero-lead" data-i18n="heroDesc">Votre partenaire de confiance en Colombie : excursions, beach clubs, chauffeur privé, traduction et logement, avec une équipe francophone sur place.</p>
       <div class="hero-cta">
@@ -83,10 +83,10 @@
         <a href="#prestations" class="btn btn-light btn-lg" data-i18n="ctaServices">Nos prestations</a>
       </div>
       <ul class="trust">
-        <li><strong id="hero-acts">29</strong> activités</li>
-        <li><strong>Guide</strong> francophone</li>
-        <li><strong>Service</strong> personnalisé</li>
-        <li><strong>Assistance</strong> 24h/24, 7j/7</li>
+        <li data-i18n="trust1"><strong id="hero-acts">29</strong> activités</li>
+        <li data-i18n="trust2"><strong>Guide</strong> francophone</li>
+        <li data-i18n="trust3"><strong>Service</strong> personnalisé</li>
+        <li data-i18n="trust4"><strong>Assistance</strong> 24h/24, 7j/7</li>
       </ul>
     </div>
     <aside class="hero-feature" id="hero-feature" aria-label="Activité coup de cœur"></aside>
@@ -95,31 +95,31 @@
 
     <form class="search-card" id="search-form" role="search" onsubmit="return false">
       <div class="field">
-        <label for="s-dest">Destination</label>
-        <select id="s-dest"><option value="ALL">Toutes</option></select>
+        <label data-i18n="lblDest" for="s-dest">Destination</label>
+        <select id="s-dest"><option data-i18n="optAll" value="ALL">Toutes</option></select>
       </div>
       <div class="field">
-        <label for="s-in">Arrivée</label>
+        <label data-i18n="lblIn" for="s-in">Arrivée</label>
         <input type="date" id="s-in" />
       </div>
       <div class="field">
-        <label for="s-out">Départ</label>
+        <label data-i18n="lblOut" for="s-out">Départ</label>
         <input type="date" id="s-out" />
       </div>
       <div class="field">
-        <label for="s-guests">Voyageurs</label>
+        <label data-i18n="lblGuests" for="s-guests">Voyageurs</label>
         <input type="number" id="s-guests" min="1" max="25" value="2" inputmode="numeric" />
       </div>
       <div class="field">
-        <label for="s-budget">Budget / nuit</label>
+        <label data-i18n="lblBudget" for="s-budget">Budget / nuit</label>
         <select id="s-budget">
-          <option value="99999">Tous</option>
+          <option data-i18n="optAny" value="99999">Tous</option>
           <option value="250">≤ 250 €</option>
           <option value="450">≤ 450 €</option>
           <option value="650">≤ 650 €</option>
         </select>
       </div>
-      <button type="button" class="btn btn-primary search-btn" data-action="search">Rechercher</button>
+      <button data-i18n="btnSearch" type="button" class="btn btn-primary search-btn" data-action="search">Rechercher</button>
     </form>
   </section>
 
@@ -131,7 +131,7 @@
         <div class="wrap">
           <header class="sec-head">
             <h2 data-i18n="secDest">Nos destinations</h2>
-            <p>Nos villes d’opération, avec une équipe sur place.</p>
+            <p data-i18n="destSub">Nos villes d’opération, avec une équipe sur place.</p>
           </header>
           <div class="dest-grid" id="dest-grid"></div>
         </div>
@@ -143,7 +143,7 @@
         <div class="wrap">
           <header class="sec-head">
             <h2 data-i18n="secActivities">Nos activités</h2>
-            <p>Les tarifs de nos flyers, par personne sauf mention contraire. Ajoutez-les à votre devis en un geste.</p>
+            <p data-i18n="actsSub">Les tarifs de nos flyers, par personne sauf mention contraire. Ajoutez-les à votre devis en un geste.</p>
           </header>
           <div class="chips" id="act-chips" role="tablist"></div>
           <div class="act-grid" id="activities-grid"></div>
@@ -156,7 +156,7 @@
           <header class="sec-head row">
             <div>
               <h2 data-i18n="secPacks">Nos packs séjour · 2 semaines</h2>
-              <p>Des séjours sur mesure pour découvrir la Colombie selon vos envies.</p>
+              <p data-i18n="packsSub">Des séjours sur mesure pour découvrir la Colombie selon vos envies.</p>
             </div>
             <span class="season-pill" id="packs-season"></span>
           </header>
@@ -168,7 +168,7 @@
         <div class="wrap">
           <header class="sec-head">
             <h2 data-i18n="secServices">Nos prestations</h2>
-            <p>Tout ce qu'il faut pour un séjour sans souci. Tarif sur devis, réponse rapide sur WhatsApp.</p>
+            <p data-i18n="svcSub">Tout ce qu'il faut pour un séjour sans souci. Tarif sur devis, réponse rapide sur WhatsApp.</p>
           </header>
           <div class="services-grid" id="services-grid"></div>
         </div>
@@ -181,7 +181,7 @@
               <h2 data-i18n="secLodgings">Logements</h2>
               <p id="search-result-count">—</p>
             </div>
-            <label class="switch"><input type="checkbox" id="s-only-free" /> <span>Seulement disponibles sur mes dates</span></label>
+            <label class="switch"><input type="checkbox" id="s-only-free" /> <span data-i18n="onlyFree">Seulement disponibles sur mes dates</span></label>
           </header>
           <div class="lodgings-grid" id="lodgings-grid"></div>
         </div>
@@ -190,28 +190,28 @@
       <section class="band band-sea" id="comment">
         <div class="wrap">
           <header class="sec-head center">
-            <h2>Nos +, ce qui fait la différence</h2>
+            <h2 data-i18n="plusTitle">Nos +, ce qui fait la différence</h2>
           </header>
           <div class="steps four">
             <article class="step">
               <span class="svc-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
-              <h3>Logement</h3>
-              <p>On vous accompagne dans la location d'appartements et de villas : on trouve pour vous le logement idéal.</p>
+              <h3 data-i18n="plus1t">Logement</h3>
+              <p data-i18n="plus1">On vous accompagne dans la location d'appartements et de villas : on trouve pour vous le logement idéal.</p>
             </article>
             <article class="step">
               <span class="svc-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z"/><circle cx="17" cy="6" r="2"/></svg></span>
-              <h3>Toutes les activités</h3>
-              <p>Excursions, visites, sorties, sports, culture : nous organisons tout et vous accompagnons.</p>
+              <h3 data-i18n="plus2t">Toutes les activités</h3>
+              <p data-i18n="plus2">Excursions, visites, sorties, sports, culture : nous organisons tout et vous accompagnons.</p>
             </article>
             <article class="step">
               <span class="svc-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
-              <h3>Sécurité</h3>
-              <p>Tout au long du voyage, avec un guide francophone à vos côtés.</p>
+              <h3 data-i18n="plus3t">Sécurité</h3>
+              <p data-i18n="plus3">Tout au long du voyage, avec un guide francophone à vos côtés.</p>
             </article>
             <article class="step">
               <span class="svc-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></svg></span>
-              <h3>100 % sérénité</h3>
-              <p>Nous nous occupons de tout, vous profitez. Assistance 24h/24, 7j/7.</p>
+              <h3 data-i18n="plus4t">100 % sérénité</h3>
+              <p data-i18n="plus4">Nous nous occupons de tout, vous profitez. Assistance 24h/24, 7j/7.</p>
             </article>
           </div>
         </div>
@@ -221,70 +221,70 @@
         <div class="wrap">
           <header class="sec-head">
             <h2 data-i18n="secCalc">Votre devis en direct</h2>
-            <p>Activités, logement et prestations : votre total en direct, puis recevez votre devis sur WhatsApp en un clic.</p>
+            <p data-i18n="calcSub">Activités, logement et prestations : votre total en direct, puis recevez votre devis sur WhatsApp en un clic.</p>
           </header>
 
           <div class="calc-layout">
             <div class="calc-form">
               <div class="form-2col">
                 <div class="field full">
-                  <label for="c-lodging">Hébergement</label>
+                  <label data-i18n="lblLodging" for="c-lodging">Hébergement</label>
                   <select id="c-lodging"></select>
                 </div>
                 <div class="field">
-                  <label for="c-in">Arrivée</label>
+                  <label data-i18n="lblIn" for="c-in">Arrivée</label>
                   <input type="date" id="c-in" />
                 </div>
                 <div class="field">
-                  <label for="c-out">Départ</label>
+                  <label data-i18n="lblOut" for="c-out">Départ</label>
                   <input type="date" id="c-out" />
                 </div>
                 <div class="field">
-                  <label for="c-guests">Voyageurs</label>
+                  <label data-i18n="lblGuests" for="c-guests">Voyageurs</label>
                   <input type="number" id="c-guests" min="1" max="25" value="2" inputmode="numeric" />
                 </div>
                 <div class="field">
-                  <label>Saison</label>
+                  <label data-i18n="lblSeason">Saison</label>
                   <div class="season-info" id="c-season-info">—</div>
                 </div>
               </div>
 
               <fieldset class="fieldset">
-                <legend>Prestations à ajouter (sur devis, précisées sur WhatsApp)</legend>
+                <legend data-i18n="svcLegend">Prestations à ajouter (sur devis, précisées sur WhatsApp)</legend>
                 <div class="vip-grid" id="vip-grid"></div>
               </fieldset>
 
               <div class="field">
-                <label for="c-promo">Code promo</label>
+                <label data-i18n="lblPromo" for="c-promo">Code promo</label>
                 <div class="inline-row">
                   <input type="text" id="c-promo" placeholder="Ex : MLV10" autocomplete="off" class="upper" />
-                  <button type="button" class="btn btn-light" data-action="apply-promo">Appliquer</button>
+                  <button data-i18n="btnApply" type="button" class="btn btn-light" data-action="apply-promo">Appliquer</button>
                 </div>
-                <small class="hint">Vous avez un code ? Saisissez-le ici.<span id="active-promos-hint" hidden></span></small>
+                <small data-i18n="promoHint" class="hint">Vous avez un code ? Saisissez-le ici.<span id="active-promos-hint" hidden></span></small>
               </div>
             </div>
 
             <aside class="summary" aria-live="polite">
-              <h3>Récapitulatif</h3>
+              <h3 data-i18n="summary">Récapitulatif</h3>
               <div class="alert" id="conflict-alert" hidden></div>
               <dl class="s-lines">
-                <div class="s-line"><dt>Durée</dt><dd id="s-nights">—</dd></div>
-                <div class="s-line"><dt>Hébergement</dt><dd id="s-lodg-price">0 €</dd></div>
-                <div class="s-line muted" id="r-season" hidden><dt>dont saison</dt><dd id="s-season">+0 €</dd></div>
-                <div class="s-line"><dt>Expériences (<span id="s-act-count">0</span>)</dt><dd id="s-acts-price">0 €</dd></div>
+                <div class="s-line"><dt data-i18n="sDuration">Durée</dt><dd id="s-nights">—</dd></div>
+                <div class="s-line"><dt data-i18n="sLodging">Hébergement</dt><dd id="s-lodg-price">0 €</dd></div>
+                <div class="s-line muted" id="r-season" hidden><dt data-i18n="sSeason">dont saison</dt><dd id="s-season">+0 €</dd></div>
+                <div class="s-line"><dt data-i18n="sActs">Expériences (<span id="s-act-count">0</span>)</dt><dd id="s-acts-price">0 €</dd></div>
               </dl>
               <div class="sel-list" id="s-act-list"></div>
               <dl class="s-lines">
-                <div class="s-line" id="r-services" hidden><dt>Prestations sur devis</dt><dd id="s-services">0</dd></div>
+                <div class="s-line" id="r-services" hidden><dt data-i18n="sServices">Prestations sur devis</dt><dd id="s-services">0</dd></div>
                 <div class="s-line disc" id="r-longstay" hidden><dt>Long séjour <span id="s-longstay-pct"></span></dt><dd id="s-longstay">−0 €</dd></div>
                 <div class="s-line disc" id="r-promo" hidden><dt>Code <span id="s-promo-code"></span></dt><dd id="s-promo-val">−0 €</dd></div>
               </dl>
-              <div class="s-total"><span>Total estimé</span><strong id="s-total">0 €</strong></div>
+              <div class="s-total"><span data-i18n="sTotal">Total estimé</span><strong id="s-total">0 €</strong></div>
               <div class="pay-actions">
                 <button class="btn btn-primary btn-lg full-w" id="btn-pay" data-action="pay" data-i18n="payCard" hidden>Réserver et payer</button>
                 <button class="btn btn-wa btn-lg full-w" data-action="whatsapp" data-i18n="payWa">Recevoir ce devis sur WhatsApp</button>
               </div>
-              <p class="secure">Gratuit et sans engagement · réponse rapide de notre équipe francophone</p>
+              <p data-i18n="secure" class="secure">Gratuit et sans engagement · réponse rapide de notre équipe francophone</p>
             </aside>
           </div>
         </div>
@@ -293,16 +293,16 @@
       <section class="band band-contact" id="contact">
         <div class="wrap contact-grid">
           <div>
-            <h2>Contactez-nous dès maintenant</h2>
-            <p class="contact-lead">Une question, une demande sur mesure ? Notre équipe francophone vous répond rapidement.</p>
+            <h2 data-i18n="contactTitle">Contactez-nous dès maintenant</h2>
+            <p data-i18n="contactLead" class="contact-lead">Une question, une demande sur mesure ? Notre équipe francophone vous répond rapidement.</p>
             <a class="btn btn-wa btn-lg js-wa-link" href="https://wa.me/573203102362" target="_blank" rel="noopener">WhatsApp · +57 320 310 2362</a>
             <ul class="contact-list" id="contact-list"></ul>
           </div>
           <ul class="promise">
-            <li>Guide francophone</li>
-            <li>Service personnalisé</li>
-            <li>Sécurité garantie</li>
-            <li>Expérience inoubliable</li>
+            <li data-i18n="prom1">Guide francophone</li>
+            <li data-i18n="prom2">Service personnalisé</li>
+            <li data-i18n="prom3">Sécurité garantie</li>
+            <li data-i18n="prom4">Expérience inoubliable</li>
           </ul>
         </div>
       </section>
@@ -455,17 +455,17 @@
     <div class="wrap footer-grid">
       <div>
         <p class="footer-brand"><span class="brand-mark js-logo" aria-hidden="true"></span>MLV Agency</p>
-        <p>Voyages · Découvertes · Expériences. Votre concierge de voyage à votre service.</p>
+        <p data-i18n="footAbout">Voyages · Découvertes · Expériences. Votre concierge de voyage à votre service.</p>
         <a class="btn btn-wa js-wa-link" href="https://wa.me/573203102362" target="_blank" rel="noopener">WhatsApp +57 320 3102362</a>
       </div>
       <div>
-        <p class="footer-title">Explorer</p>
-        <a href="#destinations">Destinations</a>
-        <a href="#experiences">Activités</a>
-        <a href="#packs">Packs séjour</a>
-        <a href="#prestations">Prestations</a>
-        <a href="#hebergements">Logements</a>
-        <a href="#devis">Devis en ligne</a>
+        <p data-i18n="footExplore" class="footer-title">Explorer</p>
+        <a data-i18n="navDest" href="#destinations">Destinations</a>
+        <a data-i18n="navActs" href="#experiences">Activités</a>
+        <a data-i18n="navPacks" href="#packs">Packs séjour</a>
+        <a data-i18n="navServices" href="#prestations">Prestations</a>
+        <a data-i18n="navLodg" href="#hebergements">Logements</a>
+        <a data-i18n="footQuote" href="#devis">Devis en ligne</a>
       </div>
       <div hidden>
         <p class="footer-title">Espaces</p>
@@ -474,13 +474,13 @@
         <a href="#admin">Administration</a>
       </div>
       <div>
-        <p class="footer-title">Nous suivre</p>
+        <p data-i18n="footFollow" class="footer-title">Nous suivre</p>
         <div class="footer-social" id="footer-social"></div>
       </div>
     </div>
     <div class="wrap footer-bottom">
       <span>© <span id="year"></span> MLV Agency · Cartagena · Santa Marta · Medellín · Cali · Barranquilla</span>
-      <span>Registro Nacional de Turismo : n° en cours d'obtention</span>
+      <span data-i18n="rnt">Registro Nacional de Turismo : n° en cours d'obtention</span>
     </div>
   </footer>
 
@@ -519,6 +519,7 @@
   <script src="utils.js"></script>
   <script src="store.js"></script>
   <script src="i18n.js"></script>
+  <script src="i18n-content.js"></script>
   <script src="scenes.js"></script>
   <script src="app.js"></script>
 </body>

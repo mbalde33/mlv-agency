@@ -9,6 +9,28 @@
   const { esc, eur, $, $$, toast, localDate, addDays, frDate, isEmail } = utils;
   const S = () => store.state; // état courant (même après réinitialisation)
 
+  /* ---- Traduction ---- */
+  const CONTENT = window.MLV.content;
+  const L = () => i18n.current;
+  const T = (k, ...args) => i18n.t(k, ...args);
+  // Texte du catalogue traduit (le français reste la référence dans catalog.js)
+  const tx = (kind, obj, field) => (L() === 'fr' || !obj) ? (obj ? obj[field] : '') : CONTENT.get(L(), kind, obj.id, field, obj[field]);
+  const place = s => (L() === 'fr' ? s : CONTENT.place(L(), s));
+  const ERRORS = {
+    en: [[/^Nombre de voyageurs invalide/, 'Invalid number of travellers (1 to 25).'], [/^Dates invalides/, 'Invalid dates: departure must be after arrival.'],
+      [/^Séjour limité/, 'Online stays are limited to 60 nights. Contact us on WhatsApp.'], [/^La date d’arrivée/, 'The arrival date has already passed.'],
+      [/^Conflit calendrier/, 'Calendar conflict: this property is already booked on some of these dates.'], [/^Capacité dépassée : (.*) accueille (\d+)/, 'Too many guests: $1 sleeps $2 maximum.']],
+    es: [[/^Nombre de voyageurs invalide/, 'Número de viajeros inválido (1 a 25).'], [/^Dates invalides/, 'Fechas inválidas: la salida debe ser posterior a la llegada.'],
+      [/^Séjour limité/, 'Estadías en línea limitadas a 60 noches. Contáctenos por WhatsApp.'], [/^La date d’arrivée/, 'La fecha de llegada ya pasó.'],
+      [/^Conflit calendrier/, 'Conflicto de calendario: este alojamiento ya está reservado en parte de esas fechas.'], [/^Capacité dépassée : (.*) accueille (\d+)/, 'Capacidad superada: $1 recibe $2 viajeros como máximo.']]
+  };
+  const trErr = msg => {
+    const list = ERRORS[L()];
+    if (!list) return msg;
+    const hit = list.find(([re]) => re.test(msg));
+    return hit ? msg.replace(new RegExp(hit[0].source + '[\\s\\S]*$'), hit[1]) : msg;
+  };
+
   const ui = {
     selectedActIds: [],
     activePromo: null,
@@ -36,8 +58,8 @@
   };
   const isPack = a => a.cat === catalog.PACK_CATEGORY;
   const catalogActs = () => S().activities.filter(a => !isPack(a));
-  const unitLabel = a => '/ ' + (a.unit || (a.perGroup ? 'groupe' : 'pers.'));
-  const priceTxt = a => (a.from ? 'dès ' : '') + eur(a.price);
+  const unitLabel = a => { const k = a.unit || (a.perGroup ? 'groupe' : 'pers'); return '/ ' + (T('units')[k] || k); };
+  const priceTxt = a => (a.from ? T('from') : '') + eur(a.price);
   const icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ICONS.chat}</svg>`;
 
   // Espaces désactivés tant qu'il n'y a pas de base de données : passer à true pour les réactiver
@@ -77,7 +99,7 @@
   renderHeroSlides();
 
   function lodgingVisual(l) {
-    if (l.photo) return `<img src="${esc(l.photo)}" alt="${esc(l.title)}" loading="lazy" /><span class="photo-note">Photo d'illustration</span>`;
+    if (l.photo) return `<img src="${esc(l.photo)}" alt="${esc(l.title)}" loading="lazy" /><span class="photo-note">${T('photoNote')}</span>`;
     return scenes.scene(l.scene || destScene(l.dest), esc(l.title));
   }
 
@@ -144,22 +166,25 @@
 
   /* ================== SÉLECTEURS ================== */
   function fillStaticSelects() {
-    const destOpts = catalog.DESTINATIONS.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
-    $('#s-dest').insertAdjacentHTML('beforeend', destOpts);
+    const destOpts = catalog.DESTINATIONS.map(d => `<option value="${esc(d)}">${esc(place(d))}</option>`).join('');
+    const sd = $('#s-dest'), prevDest = sd.value || 'ALL';
+    sd.innerHTML = `<option value="ALL">${esc(T('all'))}</option>` + destOpts;
+    sd.value = prevDest;
     $('#p-dest').innerHTML = destOpts;
     $('#adm-act-cat').innerHTML = Object.keys(catalog.CATEGORIES).map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    const checked = $$('.vip-cb:checked').map(cb => cb.value);
     $('#vip-grid').innerHTML = catalog.SERVICES.map(v => `
-      <label class="vip-item"><input type="checkbox" class="vip-cb" value="${esc(v.id)}" /><span>${esc(v.label)}</span><span class="vip-price">${typeof v.price === 'number' ? '+' + eur(v.price) : 'sur devis'}</span></label>
+      <label class="vip-item"><input type="checkbox" class="vip-cb" value="${esc(v.id)}" ${checked.includes(v.id) ? 'checked' : ''} /><span>${esc(tx('svcs', v, 'label'))}</span><span class="vip-price">${typeof v.price === 'number' ? '+' + eur(v.price) : T('svcOnQuote')}</span></label>
     `).join('');
   }
 
   function refreshSelects() {
-    const opt = l => `<option value="${esc(l.id)}">${esc(l.title)} · ${esc(l.dest)} · ${l.price} €/nuit</option>`;
+    const opt = l => `<option value="${esc(l.id)}">${esc(tx('lods', l, 'title'))} · ${esc(place(l.dest))} · ${l.price} ${T('perNight')}</option>`;
     const opts = S().lodgings.map(opt).join('');
 
     const sel = $('#c-lodging');
     const prev = sel.value;
-    sel.innerHTML = '<option value="">Sans logement (activités seules)</option>' + opts;
+    sel.innerHTML = `<option value="">${esc(T('noLodging'))}</option>` + opts;
     sel.value = findLodging(prev) ? prev : ''; // par défaut : activités seules
 
     const booked = new Set(S().bookings.map(b => b.lodgingId).filter(Boolean));
@@ -175,15 +200,17 @@
 
   /* ================== DESTINATIONS ================== */
   function renderDestinations() {
-    $('#dest-grid').innerHTML = catalog.DEST_CARDS.map(d => {
+    $('#dest-grid').innerHTML = catalog.DEST_CARDS.map((d, di) => {
+      const dName = L() === 'fr' ? d.name : CONTENT.dest(L(), di, 'name', d.name);
+      const dLine = L() === 'fr' ? d.line : CONTENT.dest(L(), di, 'line', d.line);
       const n = d.cat ? catalogActs().filter(a => a.cat === d.cat || (d.cat === 'Carthagène' && a.cat === 'Moto Adventures')).length : 0;
       return `
         <button class="dest-card" data-action="dest" data-cat="${esc(d.cat || '')}">
-          <div class="media">${d.photo ? `<img src="${esc(d.photo)}" alt="${esc(d.name)}" loading="lazy" />` : scenes.scene(d.scene, esc(d.name))}</div>
+          <div class="media">${d.photo ? `<img src="${esc(d.photo)}" alt="${esc(dName)}" loading="lazy" />` : scenes.scene(d.scene, esc(dName))}</div>
           <div class="dest-body">
-            <h3>${esc(d.name)}</h3>
-            <p>${esc(d.line)}</p>
-            <span class="dest-meta">${n ? `${n} activité${n > 1 ? 's' : ''} →` : 'Prestations sur demande →'}</span>
+            <h3>${esc(dName)}</h3>
+            <p>${esc(dLine)}</p>
+            <span class="dest-meta">${n ? T('nActs', n) : T('onRequest')}</span>
           </div>
         </button>`;
     }).join('');
@@ -192,19 +219,19 @@
   /* ================== PACKS SÉJOUR ================== */
   function renderPacks() {
     const packs = S().activities.filter(isPack);
-    $('#packs-season').textContent = catalog.PACK_SEASON;
+    $('#packs-season').textContent = place(catalog.PACK_SEASON);
     $('#packs-grid').innerHTML = packs.map(a => {
       const sel = ui.selectedActIds.includes(a.id);
       return `
         <article class="pack pack-${esc(a.pack || 'teal')} ${sel ? 'selected' : ''}">
-          <div class="pack-media">${a.photo ? `<img src="${esc(a.photo)}" alt="${esc(a.title)}" loading="lazy" />` : scenes.scene(a.scene || 'colonial', esc(a.title))}</div>
+          <div class="pack-media">${a.photo ? `<img src="${esc(a.photo)}" alt="${esc(tx('acts', a, 'title'))}" loading="lazy" />` : scenes.scene(a.scene || 'colonial', esc(tx('acts', a, 'title')))}</div>
           <div class="pack-body">
-            <h3>${esc(a.title)}</h3>
-            <p class="pack-tag">${esc(a.tagline || '')}</p>
-            <p class="pack-price"><strong>${eur(a.price)}</strong> / personne</p>
-            <ul>${(a.includes || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul>
-            <p class="pack-note">${esc(a.note || '')}</p>
-            <button class="btn ${sel ? 'btn-light' : 'btn-primary'} full-w" data-action="toggle-act" data-id="${a.id}" aria-pressed="${sel}">${sel ? '✓ Dans mon devis' : 'Choisir ce pack'}</button>
+            <h3>${esc(tx('acts', a, 'title'))}</h3>
+            <p class="pack-tag">${esc(tx('acts', a, 'tagline') || '')}</p>
+            <p class="pack-price"><strong>${eur(a.price)}</strong> ${T('perPerson')}</p>
+            <ul>${(tx('acts', a, 'includes') || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+            <p class="pack-note">${esc(tx('acts', a, 'note') || '')}</p>
+            <button class="btn ${sel ? 'btn-light' : 'btn-primary'} full-w" data-action="toggle-act" data-id="${a.id}" aria-pressed="${sel}">${sel ? T('inQuote') : T('choosePack')}</button>
           </div>
         </article>`;
     }).join('');
@@ -217,20 +244,20 @@
       const on = chosen.includes(v.id);
       return `
         <article class="svc ${on ? 'on' : ''}">
-          ${v.photo ? `<img class="svc-photo" src="${esc(v.photo)}" alt="${esc(v.label)}" loading="lazy" />` : ''}
+          ${v.photo ? `<img class="svc-photo" src="${esc(v.photo)}" alt="${esc(tx('svcs', v, 'label'))}" loading="lazy" />` : ''}
           <span class="svc-ico">${icon(v.icon)}</span>
-          <h3>${esc(v.label)}</h3>
-          <p>${esc(v.desc)}</p>
-          <button class="chip-btn ${on ? 'on' : ''}" data-action="toggle-svc" data-id="${esc(v.id)}" aria-pressed="${on}">${on ? '✓ Dans ma demande' : '+ Ajouter à ma demande'}</button>
+          <h3>${esc(tx('svcs', v, 'label'))}</h3>
+          <p>${esc(tx('svcs', v, 'desc'))}</p>
+          <button class="chip-btn ${on ? 'on' : ''}" data-action="toggle-svc" data-id="${esc(v.id)}" aria-pressed="${on}">${on ? T('inRequest') : T('addRequest')}</button>
         </article>`;
     }).join('');
     const excursions = `
       <article class="svc">
-        <img class="svc-photo" src="https://images.unsplash.com/photo-1580670418997-46950c4877df?auto=format&fit=crop&w=1200&q=80" alt="Excursions" loading="lazy" />
+        <img class="svc-photo" src="https://images.unsplash.com/photo-1580670418997-46950c4877df?auto=format&fit=crop&w=1200&q=80" alt="${esc(T('excTitle'))}" loading="lazy" />
         <span class="svc-ico">${icon('camera')}</span>
-        <h3>Excursions</h3>
-        <p>Plages, îles, culture et aventure : ${catalogActs().length} activités réservables en ligne.</p>
-        <a class="chip-btn" href="#experiences">Voir les activités →</a>
+        <h3>${esc(T('excTitle'))}</h3>
+        <p>${esc(T('excText', catalogActs().length))}</p>
+        <a class="chip-btn" href="#experiences">${esc(T('excLink'))}</a>
       </article>`;
     $('#services-grid').innerHTML = cards + excursions;
   }
@@ -241,14 +268,14 @@
     cb.checked = !cb.checked;
     renderServices();
     recalc();
-    if (cb.checked) toast('Prestation ajoutée à votre demande. Le tarif vous sera confirmé sur WhatsApp.');
+    if (cb.checked) toast(T('svcAdded'));
   }
 
   function renderContacts() {
     const c = catalog.CONTACT;
     const ig = h => `https://www.instagram.com/${encodeURIComponent(h)}/`;
     $('#contact-list').innerHTML = c.instagram.map(i => `
-      <li><span>Instagram ${esc(i.label)}</span><a href="${ig(i.handle)}" target="_blank" rel="noopener">@${esc(i.handle)}</a></li>`).join('') +
+      <li><span>Instagram ${esc(place(i.label))}</span><a href="${ig(i.handle)}" target="_blank" rel="noopener">@${esc(i.handle)}</a></li>`).join('') +
       (c.tiktok ? `<li><span>TikTok</span><a href="https://www.tiktok.com/@${encodeURIComponent(c.tiktok)}" target="_blank" rel="noopener">@${esc(c.tiktok)}</a></li>` : '') +
       `<li><span>E-mail</span><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></li>`;
     $('#footer-social').innerHTML = c.instagram.map(i => `<a href="${ig(i.handle)}" target="_blank" rel="noopener">@${esc(i.handle)}</a>`).join('') +
@@ -263,13 +290,13 @@
     if (!a) { box.hidden = true; return; }
     const sel = ui.selectedActIds.includes(a.id);
     box.innerHTML = `
-      <div class="media">${a.photo ? `<img src="${esc(a.photo)}" alt="${esc(a.title)}" />` : scenes.scene(a.scene || 'island', esc(a.title))}<span class="tag">Coup de cœur</span></div>
+      <div class="media">${a.photo ? `<img src="${esc(a.photo)}" alt="${esc(tx('acts', a, 'title'))}" />` : scenes.scene(a.scene || 'island', esc(tx('acts', a, 'title')))}<span class="tag">${T('favorite')}</span></div>
       <div class="body">
-        <h2>${esc(a.title)}</h2>
-        <p>${esc(a.desc)}</p>
+        <h2>${esc(tx('acts', a, 'title'))}</h2>
+        <p>${esc(tx('acts', a, 'desc'))}</p>
         <div class="row">
           <span class="price-badge">${priceTxt(a)}<small> ${unitLabel(a)}</small></span>
-          <button class="btn btn-primary" data-action="toggle-act" data-id="${a.id}">${sel ? '✓ Ajoutée' : 'Ajouter'}</button>
+          <button class="btn btn-primary" data-action="toggle-act" data-id="${a.id}">${sel ? T('added') : T('add')}</button>
         </div>
       </div>`;
   }
@@ -287,12 +314,11 @@
       .map(l => ({ l, avail: !nights || catalog.isRangeAvailable(l.bookedRanges, sIn, sOut) }))
       .filter(({ l, avail }) => (dest === 'ALL' || l.dest === dest) && l.capacity >= minG && l.price <= maxP && (!onlyFree || avail));
 
-    const datesTxt = nights ? ` du ${frDate(sIn)} au ${frDate(sOut)}` : '';
-    $('#search-result-count').textContent = `${list.length} hébergement${list.length > 1 ? 's' : ''}${dest !== 'ALL' ? ' à ' + dest : ''}${datesTxt}`;
+    $('#search-result-count').textContent = T('lodgCount', list.length, dest !== 'ALL' ? place(dest) : '', nights ? frDate(sIn) : '', frDate(sOut));
 
     const grid = $('#lodgings-grid');
     if (!list.length) {
-      grid.innerHTML = '<p class="empty">Aucun hébergement ne correspond. Élargissez la recherche ou écrivez-nous sur WhatsApp : nous avons aussi des biens hors catalogue.</p>';
+      grid.innerHTML = `<p class="empty">${esc(T('noLodgingMatch'))}</p>`;
       return;
     }
 
@@ -303,26 +329,26 @@
           <div class="l-media">
             ${lodgingVisual(l)}
             <div class="l-tags">
-              <span class="tag">${esc(l.dest)}</span>
-              ${nights ? `<span class="tag ${avail ? 'ok' : 'busy'}">${avail ? 'Disponible' : 'Complet sur vos dates'}</span>` : ''}
+              <span class="tag">${esc(place(l.dest))}</span>
+              ${nights ? `<span class="tag ${avail ? 'ok' : 'busy'}">${avail ? T('available') : T('fullOnDates')}</span>` : ''}
             </div>
           </div>
           <div class="l-body">
             <div class="l-head">
-              <h3>${esc(l.title)}</h3>
-              <span class="rating">${avg ? `★ ${avg}` : 'Nouveau'}</span>
+              <h3>${esc(tx('lods', l, 'title'))}</h3>
+              <span class="rating">${avg ? `★ ${avg}` : T('isNew')}</span>
             </div>
-            <div class="l-specs">${l.capacity} voyageurs · ${esc(l.specs)}${l.rnt ? ` · RNT ${esc(l.rnt)}` : ''}</div>
-            <p class="l-desc">${esc(l.desc)}</p>
+            <div class="l-specs">${l.capacity} ${T('travellers')} · ${esc(tx('lods', l, 'specs'))}${l.rnt ? ` · RNT ${esc(l.rnt)}` : ''}</div>
+            <p class="l-desc">${esc(tx('lods', l, 'desc'))}</p>
             <div class="l-actions">
-              <button class="chip-btn" data-action="gallery" data-id="${esc(l.id)}">Photos (${l.photos.length})</button>
-              <button class="chip-btn" data-action="video" data-id="${esc(l.id)}">Vidéo</button>
-              <button class="chip-btn" data-action="calendar" data-id="${esc(l.id)}">Disponibilités</button>
-              ${l.reviews.length ? `<button class="chip-btn" data-action="reviews" data-id="${esc(l.id)}">Avis (${l.reviews.length})</button>` : ''}
+              <button class="chip-btn" data-action="gallery" data-id="${esc(l.id)}">${T('photos')} (${l.photos.length})</button>
+              <button class="chip-btn" data-action="video" data-id="${esc(l.id)}">${T('video')}</button>
+              <button class="chip-btn" data-action="calendar" data-id="${esc(l.id)}">${T('availability')}</button>
+              ${l.reviews.length ? `<button class="chip-btn" data-action="reviews" data-id="${esc(l.id)}">${T('reviews')} (${l.reviews.length})</button>` : ''}
             </div>
             <div class="l-foot">
-              <div class="price"><strong>${eur(l.price)}</strong> <span>/ nuit</span></div>
-              <button class="btn btn-primary" data-action="choose" data-id="${esc(l.id)}">Choisir</button>
+              <div class="price"><strong>${eur(l.price)}</strong> <span>${T('perNightShort')}</span></div>
+              <button class="btn btn-primary" data-action="choose" data-id="${esc(l.id)}">${T('choose')}</button>
             </div>
           </div>
         </article>`;
@@ -343,16 +369,18 @@
     const i = ui.lightbox.index;
     const p = photos[i];
     const src = p.src || (i === 0 ? l.photo : '');
-    const visual = src ? `<img src="${esc(src)}" alt="${esc(p.title)}" />` : scenes.scene(l.scene || destScene(l.dest), esc(p.title));
+    const cap = (tx('lods', l, 'photos') || [])[i];
+    const pTitle = typeof cap === 'string' ? cap : p.title;
+    const visual = src ? `<img src="${esc(src)}" alt="${esc(pTitle)}" />` : scenes.scene(l.scene || destScene(l.dest), esc(pTitle));
     $('#media-modal-content').innerHTML = `
-      <h3 class="modal-title">${esc(l.title)}</h3>
-      <figure class="stage">${visual}<figcaption>${esc(p.title)}</figcaption></figure>
+      <h3 class="modal-title">${esc(tx('lods', l, 'title'))}</h3>
+      <figure class="stage">${visual}<figcaption>${esc(pTitle)}</figcaption></figure>
       <div class="stage-nav">
-        <button class="btn btn-light" data-action="lb-step" data-dir="-1" aria-label="Photo précédente">←</button>
+        <button class="btn btn-light" data-action="lb-step" data-dir="-1" aria-label="${esc(T('prevPhoto'))}">←</button>
         <div class="stage-dots">${photos.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
-        <button class="btn btn-light" data-action="lb-step" data-dir="1" aria-label="Photo suivante">→</button>
+        <button class="btn btn-light" data-action="lb-step" data-dir="1" aria-label="${esc(T('nextPhoto'))}">→</button>
       </div>
-      <p class="hint" style="text-align:center;margin-top:.8rem;">Illustration en attendant les photos du bien.</p>`;
+      <p class="hint" style="text-align:center;margin-top:.8rem;">${esc(T('galleryNote'))}</p>`;
   }
 
   function stepLightbox(dir) {
@@ -367,12 +395,12 @@
     const l = findLodging(id);
     if (!l) return;
     $('#media-modal-content').innerHTML = `
-      <h3 class="modal-title">Visite vidéo · ${esc(l.title)}</h3>
+      <h3 class="modal-title">${esc(T('videoTitle'))} · ${esc(tx('lods', l, 'title'))}</h3>
       <div class="video-box">
         <div class="play" aria-hidden="true">▶</div>
-        <strong>Vidéo bientôt disponible</strong>
-        <p class="hint" style="max-width:420px;">Demandez une visite vidéo en direct à votre concierge sur WhatsApp.</p>
-        <a class="btn btn-wa" href="${waUrl(`Bonjour, je voudrais une visite vidéo de ${l.title}.`)}" target="_blank" rel="noopener">Demander une visite</a>
+        <strong>${esc(T('videoSoon'))}</strong>
+        <p class="hint" style="max-width:420px;">${esc(T('videoHint'))}</p>
+        <a class="btn btn-wa" href="${waUrl(T('videoMsg', tx('lods', l, 'title')))}" target="_blank" rel="noopener">${esc(T('videoAsk'))}</a>
       </div>`;
     openModal('media-modal');
   }
@@ -400,7 +428,7 @@
     const daysInMonth = new Date(y, m + 1, 0).getDate();
     const offset = (new Date(y, m, 1).getDay() + 6) % 7;
     const t = today();
-    const label = new Date(y, m, 1).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+    const label = new Date(y, m, 1).toLocaleDateString(T('locale'), { month: 'long', year: 'numeric' });
 
     let days = '<div class="cal-day empty"></div>'.repeat(offset);
     for (let d = 1; d <= daysInMonth; d++) {
@@ -410,14 +438,14 @@
     }
 
     $('#media-modal-content').innerHTML = `
-      <h3 class="modal-title">Disponibilités · ${esc(l.title)}</h3>
+      <h3 class="modal-title">${esc(T('availability'))} · ${esc(tx('lods', l, 'title'))}</h3>
       <div class="cal-nav">
-        <button class="btn btn-light" data-action="cal-step" data-dir="-1" aria-label="Mois précédent">←</button>
+        <button class="btn btn-light" data-action="cal-step" data-dir="-1" aria-label="${esc(T('prevMonth'))}">←</button>
         <strong>${label}</strong>
-        <button class="btn btn-light" data-action="cal-step" data-dir="1" aria-label="Mois suivant">→</button>
+        <button class="btn btn-light" data-action="cal-step" data-dir="1" aria-label="${esc(T('nextMonth'))}">→</button>
       </div>
-      <div class="cal-grid">${['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(d => `<div class="cal-head">${d}</div>`).join('')}${days}</div>
-      <div class="legend"><span><i style="background:var(--green-soft)"></i>Libre</span><span><i style="background:var(--red-soft)"></i>Réservé</span></div>`;
+      <div class="cal-grid">${T('days').map(d => `<div class="cal-head">${d}</div>`).join('')}${days}</div>
+      <div class="legend"><span><i style="background:var(--green-soft)"></i>${esc(T('free'))}</span><span><i style="background:var(--red-soft)"></i>${esc(T('booked'))}</span></div>`;
   }
 
   function openReviews(id) {
@@ -425,15 +453,15 @@
     if (!l) return;
     const avg = avgRating(l);
     $('#media-modal-content').innerHTML = `
-      <h3 class="modal-title">Avis · ${esc(l.title)}${avg ? ` <span class="stars">★ ${avg}</span>` : ''}</h3>
+      <h3 class="modal-title">${esc(T('reviews'))} · ${esc(tx('lods', l, 'title'))}${avg ? ` <span class="stars">★ ${avg}</span>` : ''}</h3>
       ${l.reviews.length ? l.reviews.map(r => `
         <div class="review">
           <div class="review-head">
-            <span><strong>${esc(r.author)}</strong>${r.verified ? '<span class="badge">Séjour vérifié</span>' : r.sample ? '<span class="badge sample">Exemple</span>' : ''}</span>
+            <span><strong>${esc(r.author)}</strong>${r.verified ? `<span class="badge">${esc(T('verified'))}</span>` : r.sample ? '<span class="badge sample">Exemple</span>' : ''}</span>
             <span class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</span>
           </div>
           <p class="hint" style="margin:0;">${esc(r.text)}</p>
-        </div>`).join('') : '<p class="empty">Pas encore d’avis pour ce bien.</p>'}`;
+        </div>`).join('') : `<p class="empty">${esc(T('noReviews'))}</p>`}`;
     openModal('media-modal');
   }
 
@@ -442,8 +470,8 @@
     const acts = catalogActs();
     const chip = (val, label, n) =>
       `<button class="chip ${ui.currentCat === val ? 'active' : ''}" role="tab" aria-selected="${ui.currentCat === val}" data-action="filter-cat" data-cat="${esc(val)}">${esc(label)} · ${n}</button>`;
-    $('#act-chips').innerHTML = chip('ALL', 'Toutes', acts.length) +
-      Object.entries(catalog.CATEGORIES).map(([c, label]) => chip(c, label, acts.filter(a => a.cat === c).length)).join('');
+    $('#act-chips').innerHTML = chip('ALL', T('all'), acts.length) +
+      Object.entries(catalog.CATEGORIES).map(([c, label]) => chip(c, place(label), acts.filter(a => a.cat === c).length)).join('');
   }
 
   function renderActivities() {
@@ -453,25 +481,25 @@
     const list = ui.showAllActs || full.length <= LIMIT + 2 ? full : full.slice(0, LIMIT);
     const more = full.length - list.length;
     $('#acts-more').innerHTML = more > 0
-      ? `<button class="btn btn-light btn-lg" data-action="more-acts">Voir les ${more} autres activités</button>` : '';
+      ? `<button class="btn btn-light btn-lg" data-action="more-acts">${esc(T('moreActs', more))}</button>` : '';
     $('#activities-grid').innerHTML = list.map(a => {
       const sel = ui.selectedActIds.includes(a.id);
       return `
         <article class="a-card ${sel ? 'selected' : ''}" style="--c:${CAT_COLORS[a.cat] || '#0284c7'}">
           <div class="a-media">
-            ${a.photo ? `<img src="${esc(a.photo)}" alt="${esc(a.title)}" loading="lazy" />` : scenes.scene(a.scene || 'island', esc(a.title))}
+            ${a.photo ? `<img src="${esc(a.photo)}" alt="${esc(tx('acts', a, 'title'))}" loading="lazy" />` : scenes.scene(a.scene || 'island', esc(tx('acts', a, 'title')))}
             <span class="price-badge">${priceTxt(a)}<small> ${unitLabel(a)}</small></span>
           </div>
           <div class="a-body">
             <div class="a-top">
-              <span class="a-cat">${esc(catalog.CATEGORIES[a.cat] || a.cat)}</span>
-              <span class="a-dest">${esc(a.dest)}</span>
+              <span class="a-cat">${esc(place(catalog.CATEGORIES[a.cat] || a.cat))}</span>
+              <span class="a-dest">${esc(place(a.dest))}</span>
             </div>
-            <h3>${esc(a.title)}</h3>
-            <p>${esc(a.desc)}</p>
-            ${a.cop ? `<p class="a-cop">${esc(a.cop)}${a.unit === 'moto' ? ' par moto · casque, assurance passager, guide et transfert hôtel inclus' : ''}</p>` : ''}
+            <h3>${esc(tx('acts', a, 'title'))}</h3>
+            <p>${esc(tx('acts', a, 'desc'))}</p>
+            ${a.cop ? `<p class="a-cop">${esc(a.cop)}${a.unit === 'moto' ? esc(T('motoIncl')) : ''}</p>` : ''}
             <div class="a-foot">
-              <button class="btn ${sel ? 'btn-light' : 'btn-primary'} full-w" data-action="toggle-act" data-id="${a.id}" aria-pressed="${sel}">${sel ? '✓ Dans mon devis' : '+ Ajouter au devis'}</button>
+              <button class="btn ${sel ? 'btn-light' : 'btn-primary'} full-w" data-action="toggle-act" data-id="${a.id}" aria-pressed="${sel}">${sel ? T('inQuote') : T('addQuote')}</button>
             </div>
           </div>
         </article>`;
@@ -483,7 +511,7 @@
     if (i === -1) {
       ui.selectedActIds.push(id);
       const a = findActivity(id);
-      toast(`« ${a ? a.title : 'Activité'} » ajouté au devis.`);
+      toast(T('actAdded', a ? tx('acts', a, 'title') : ''));
     } else {
       ui.selectedActIds.splice(i, 1);
     }
@@ -512,26 +540,26 @@
     const input = quoteInput();
     const q = catalog.computeQuote(input);
 
-    $('#s-nights').textContent = q.nights ? `${q.nights} nuit${q.nights > 1 ? 's' : ''}` : '—';
+    $('#s-nights').textContent = q.nights ? T('nights', q.nights) : '—';
     $('#s-lodg-price').textContent = eur(q.lodgingTotal);
     $('#r-season').hidden = !(q.seasonExtra > 0);
     $('#s-season').textContent = '+' + eur(q.seasonExtra);
 
     const sb = q.seasonBreakdown;
-    const names = { low: 'basse saison', mid: 'moyenne saison (+15 %)', high: 'haute saison (+35 %)' };
-    const parts = ['high', 'mid', 'low'].filter(k => sb[k]).map(k => `${sb[k]} nuit${sb[k] > 1 ? 's' : ''} ${names[k]}`);
-    $('#c-season-info').textContent = parts.length ? parts.join(' · ') : 'Calculée selon vos dates';
+    const names = T('seasonNames');
+    const parts = ['high', 'mid', 'low'].filter(k => sb[k]).map(k => `${T('nights', sb[k])} ${names[k]}`);
+    $('#c-season-info').textContent = parts.length ? parts.join(' · ') : T('seasonAuto');
 
     $('#s-act-count').textContent = input.activities.length;
     $('#s-act-list').innerHTML = input.activities.length
       ? input.activities.map(a => `
-          <div class="sel-pill"><span title="${esc(a.title)}">${esc(a.title)}${a.perGroup ? ` (1 ${esc(a.unit || 'groupe')})` : ` ×${q.guests}`}</span>
-          <span>${eur(a.perGroup ? a.price : a.price * q.guests)}<button class="sel-remove" data-action="toggle-act" data-id="${a.id}" aria-label="Retirer">×</button></span></div>`).join('')
-      : '<p class="empty">Aucune activité ajoutée. <a href="#experiences">Voir les activités</a></p>';
+          <div class="sel-pill"><span title="${esc(tx('acts', a, 'title'))}">${esc(tx('acts', a, 'title'))}${a.perGroup ? ` (1 ${esc(T('units')[a.unit || 'groupe'] || a.unit)})` : ` ×${q.guests}`}</span>
+          <span>${eur(a.perGroup ? a.price : a.price * q.guests)}<button class="sel-remove" data-action="toggle-act" data-id="${a.id}" aria-label="${esc(T('remove'))}">×</button></span></div>`).join('')
+      : `<p class="empty">${T('noActs')}</p>`;
 
     $('#s-acts-price').textContent = eur(q.actsTotal);
     $('#r-services').hidden = !q.servicesOnQuote;
-    $('#s-services').textContent = q.servicesOnQuote ? `${q.servicesOnQuote} · sur devis` : '0';
+    $('#s-services').textContent = q.servicesOnQuote ? T('onQuoteN', q.servicesOnQuote) : '0';
     $('#r-longstay').hidden = !(q.longStay > 0);
     $('#s-longstay-pct').textContent = `(−${q.longStayPct} %)`;
     $('#s-longstay').textContent = '−' + eur(q.longStay);
@@ -543,7 +571,7 @@
     const shown = input.lodging || input.activities.length ? q.errors : [];
     const alertEl = $('#conflict-alert');
     alertEl.hidden = !shown.length;
-    alertEl.innerHTML = shown.map(esc).join('<br />');
+    alertEl.innerHTML = shown.map(m => esc(trErr(m))).join('<br />');
     $('#btn-pay').disabled = q.errors.length > 0;
 
     return { q, input };
@@ -554,10 +582,10 @@
     if (!code) { ui.activePromo = null; recalc(); return; }
     if (S().promos[code]) {
       ui.activePromo = code;
-      toast(`Code ${code} appliqué : −${S().promos[code]} %.`);
+      toast(T('promoOk', code, S().promos[code]));
     } else {
       ui.activePromo = null;
-      toast('Code inconnu ou expiré.');
+      toast(T('promoBad'));
     }
     recalc();
   }
@@ -568,7 +596,7 @@
     sel.dataset.touched = '1';
     recalc();
     go('devis');
-    toast('Hébergement ajouté à votre devis.');
+    toast(T('lodgAdded'));
   }
 
   function syncDates(from) {
@@ -727,16 +755,17 @@
 
   function sendWhatsApp() {
     const { q, input } = recalc();
+    const w = T('wa');
     const lines = [
-      'Bonjour MLV Agency, je souhaite réserver / recevoir un devis :',
-      `• Logement : ${input.lodging ? `${input.lodging.title} (${input.lodging.dest})` : 'aucun'}`,
-      input.lodging ? `• Dates : du ${frDate(input.checkIn)} au ${frDate(input.checkOut)} (${q.nights} nuits)` : '',
-      `• Voyageurs : ${q.guests}`,
-      `• Activités : ${input.activities.map(a => `${a.title} (${priceTxt(a)} ${unitLabel(a)})`).join(' | ') || 'aucune'}`,
-      `• Prestations sur devis : ${catalog.SERVICES.filter(v => input.vipIds.includes(v.id)).map(v => v.label).join(', ') || 'aucune'}`,
-      ui.activePromo ? `• Code promo : ${ui.activePromo}` : '',
-      `• Estimation (hors prestations sur devis) : ${eur(q.total)}`,
-      q.errors.length ? `• À vérifier : ${q.errors.join(' ')}` : ''
+      w.intro,
+      `• ${w.lodging} : ${input.lodging ? `${tx('lods', input.lodging, 'title')} (${place(input.lodging.dest)})` : w.none}`,
+      input.lodging ? `• ${w.datesL} : ${w.dates(frDate(input.checkIn), frDate(input.checkOut), q.nights)}` : '',
+      `• ${w.guests} : ${q.guests}`,
+      `• ${w.acts} : ${input.activities.map(a => `${tx('acts', a, 'title')} (${priceTxt(a)} ${unitLabel(a)})`).join(' | ') || w.noneF}`,
+      `• ${w.svcs} : ${catalog.SERVICES.filter(v => input.vipIds.includes(v.id)).map(v => tx('svcs', v, 'label')).join(', ') || w.noneF}`,
+      ui.activePromo ? `• ${w.promo} : ${ui.activePromo}` : '',
+      `• ${w.estimate} : ${eur(q.total)}`,
+      q.errors.length ? `• ${w.check} : ${q.errors.map(trErr).join(' ')}` : ''
     ].filter(Boolean);
     openExternal(waUrl(lines.join('\n')));
   }
@@ -870,7 +899,8 @@
         <td class="num">−${pct} %</td>
         <td class="num"><button class="chip-btn danger" data-action="delete-promo" data-code="${esc(code)}">Supprimer</button></td>
       </tr>`).join('') || '<tr><td colspan="3" class="empty">Aucun code actif.</td></tr>';
-    $('#active-promos-hint').textContent = Object.keys(promos).join(', ') || 'aucun';
+    const ph = $('#active-promos-hint');
+    if (ph) ph.textContent = Object.keys(promos).join(', ') || 'aucun';
 
     const total = bookings.reduce((s, b) => s + b.total, 0);
     const lodgB = bookings.filter(b => b.lodgingId);
@@ -902,6 +932,14 @@
     renderActivities();
     recalc();
     renderDashboards();
+  }
+
+  function setLang(lang) {
+    i18n.apply(lang);
+    fillStaticSelects();
+    renderContacts();
+    $$('.js-wa-link').forEach(a => (a.href = waUrl(T('waHello'))));
+    renderAll();
   }
 
   /* ================== ÉVÉNEMENTS ================== */
@@ -938,7 +976,7 @@
 
     const { action, id } = el.dataset;
     switch (action) {
-      case 'lang': i18n.apply(el.dataset.lang); break;
+      case 'lang': setLang(el.dataset.lang); break;
       case 'search': renderLodgings(); go('hebergements'); break;
       case 'dest':
         if (el.dataset.cat) { ui.currentCat = el.dataset.cat; ui.showAllActs = true; renderActivities(); go('experiences'); }
@@ -1015,18 +1053,17 @@
     $$('.js-logo').forEach(el => (el.innerHTML = scenes.logo()));
     renderContacts();
     $('#year').textContent = new Date().getFullYear();
-    fillStaticSelects();
 
     const d1 = localDate(addDays(new Date(), 10));
     const d2 = localDate(addDays(new Date(), 14));
     ['s-in', 'c-in'].forEach(id => { $('#' + id).value = d1; $('#' + id).min = today(); });
     ['s-out', 'c-out'].forEach(id => { $('#' + id).value = d2; $('#' + id).min = today(); });
 
-    const waMsg = 'Bonjour MLV Agency, je souhaite organiser mon séjour en Colombie.';
-    $$('.js-wa-link').forEach(a => (a.href = waUrl(waMsg)));
-
     bindEvents();
     i18n.apply(i18n.saved());
+    fillStaticSelects();
+    $$('.js-wa-link').forEach(a => (a.href = waUrl(T('waHello'))));
+    renderContacts();
     renderAll();
     setupScrollSpy();
     route();
