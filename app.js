@@ -56,6 +56,23 @@
     return `https://wa.me/${catalog.WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
   }
 
+  const FALLBACK = { 'https://images.unsplash.com/photo-1580670418997-46950c4877df?auto=format&fit=crop&w=1200&q=80': 'images/svc-excursions.jpg' };
+  [...catalog.ACTIVITIES, ...catalog.LODGINGS, ...catalog.SERVICES, ...catalog.DEST_CARDS].forEach(x => { if (x.photo && x.photoFb) FALLBACK[x.photo] = x.photoFb; });
+  document.addEventListener('error', e => {
+    const img = e.target;
+    if (!img || img.tagName !== 'IMG') return;
+    const fb = FALLBACK[img.getAttribute('src')];
+    if (fb) img.src = fb;
+  }, true);
+
+  /* Diaporama animé de l'accueil */
+  function renderHeroSlides() {
+    const box = document.getElementById('hero-slides');
+    if (!box || !catalog.HERO_SLIDES) return;
+    box.innerHTML = catalog.HERO_SLIDES.map((u, i) => `<div class="hero-slide" style="background-image:url('${esc(u)}');animation-delay:${i * 6}s,${i * 6}s"></div>`).join('');
+  }
+  renderHeroSlides();
+
   function lodgingVisual(l) {
     if (l.photo) return `<img src="${esc(l.photo)}" alt="${esc(l.title)}" loading="lazy" /><span class="photo-note">Photo d'illustration</span>`;
     return scenes.scene(l.scene || destScene(l.dest), esc(l.title));
@@ -206,7 +223,7 @@
     }).join('');
     const excursions = `
       <article class="svc">
-        <img class="svc-photo" src="images/svc-excursions.jpg" alt="Excursions" loading="lazy" />
+        <img class="svc-photo" src="https://images.unsplash.com/photo-1580670418997-46950c4877df?auto=format&fit=crop&w=1200&q=80" alt="Excursions" loading="lazy" />
         <span class="svc-ico">${icon('camera')}</span>
         <h3>Excursions</h3>
         <p>Plages, îles, culture et aventure : ${catalogActs().length} activités réservables en ligne.</p>

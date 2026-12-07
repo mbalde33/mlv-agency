@@ -580,3 +580,35 @@ td small { color: var(--ink-2); }
 .svc-photo + .svc-ico { margin-top: -2.6rem; margin-left: .2rem; box-shadow: 0 0 0 4px var(--white); position: relative; }
 .photo-note { position: absolute; right: .6rem; bottom: .6rem; z-index: 1; padding: .15rem .5rem; border-radius: 999px; background: rgba(13, 42, 66, .6); color: #fff; font-size: .7rem; font-weight: 600; }
 .stage img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------------- Accueil animé : diaporama photo ---------------- */
+.hero { overflow: hidden; background: #0d2a42; }
+.hero-slides { position: absolute; inset: 0; z-index: 0; }
+.hero-slides::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, rgba(8, 28, 48, .82) 0%, rgba(8, 28, 48, .55) 45%, rgba(8, 28, 48, .15) 100%),
+              linear-gradient(0deg, rgba(8, 28, 48, .55) 0%, transparent 35%);
+}
+.hero-slide {
+  position: absolute; inset: 0; background-size: cover; background-position: center;
+  opacity: 0; transform: scale(1.02);
+  animation: heroFade 30s infinite, heroZoom 30s infinite linear;
+}
+.hero-slide:first-child { opacity: 1; }
+@keyframes heroFade { 0% { opacity: 0; } 4% { opacity: 1; } 20% { opacity: 1; } 24% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes heroZoom { 0% { transform: scale(1.02) translateX(0); } 24% { transform: scale(1.14) translateX(-1.5%); } 100% { transform: scale(1.14) translateX(-1.5%); } }
+.hero-top { position: relative; z-index: 1; }
+.hero .eyebrow { color: var(--sun); }
+.hero h1 { color: #fff; text-shadow: 0 2px 24px rgba(0, 0, 0, .35); }
+.hero h1 em { color: var(--sun); background: none; }
+.hero-lead { color: rgba(255, 255, 255, .9); }
+.trust { color: rgba(255, 255, 255, .85); }
+.trust strong { color: #fff; }
+.hero .btn-light { background: rgba(255, 255, 255, .14); color: #fff; border-color: rgba(255, 255, 255, .5); backdrop-filter: blur(6px); }
+.hero .btn-light:hover { background: rgba(255, 255, 255, .25); }
+.hero-scene { position: relative; z-index: 1; height: clamp(110px, 12vw, 170px); }
+.hero-scene svg { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide { animation: none; }
+  .hero-slide:not(:first-child) { display: none; }
+}
