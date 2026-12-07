@@ -318,7 +318,7 @@
               <button class="chip-btn" data-action="gallery" data-id="${esc(l.id)}">Photos (${l.photos.length})</button>
               <button class="chip-btn" data-action="video" data-id="${esc(l.id)}">Vidéo</button>
               <button class="chip-btn" data-action="calendar" data-id="${esc(l.id)}">Disponibilités</button>
-              <button class="chip-btn" data-action="reviews" data-id="${esc(l.id)}">Avis (${l.reviews.length})</button>
+              ${l.reviews.length ? `<button class="chip-btn" data-action="reviews" data-id="${esc(l.id)}">Avis (${l.reviews.length})</button>` : ''}
             </div>
             <div class="l-foot">
               <div class="price"><strong>${eur(l.price)}</strong> <span>/ nuit</span></div>

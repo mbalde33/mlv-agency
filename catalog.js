@@ -84,8 +84,7 @@
   // Codes promo valides côté serveur (en production : à stocker en base)
   const PROMOS = { MLV10: 10, COLOMBIE15: 15, VIP20: 20 };
 
-  // Avis d'exemple : sample = true → affichés avec l'étiquette « Exemple ».
-  // À remplacer par de vrais avis clients avant la mise en ligne.
+  // Avis : vides pour l'instant, à remplir avec de vrais avis clients.
   const LODGINGS = [
     {
       id: 'L1', photo: 'https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&fit=crop&w=1200&q=80', photoFb: 'images/lieu-colonial.jpg', scene: 'colonial', title: 'Villa Coloniale Santa Clara', dest: 'Carthagène', price: 590, capacity: 10, alt: false,
@@ -97,10 +96,7 @@
         { title: 'Rooftop Panoramique Vieille Ville', bg: 'linear-gradient(135deg,#5eead4,#0369a1)' }
       ],
       bookedRanges: [{ start: '2026-12-24', end: '2026-12-30' }],
-      reviews: [
-        { author: 'Sophie D. (Paris)', stars: 5, text: 'Villa sublime en plein cœur de Carthagène, personnel aux petits soins.', sample: true },
-        { author: 'Karim B. (Lyon)', stars: 5, text: 'Organisation irréprochable du transfert aéroport au rooftop.', sample: true }
-      ]
+      reviews: []
     },
     {
       id: 'L2', photo: 'https://images.unsplash.com/photo-1777017246552-8b0e36b92d52?auto=format&fit=crop&w=1200&q=80', photoFb: 'images/lieu-skyline.jpg', scene: 'tower', title: 'Penthouse Bocagrande Horizon', dest: 'Carthagène', price: 380, capacity: 6, alt: true,
@@ -112,9 +108,7 @@
         { title: 'Master Suite Océan', bg: 'linear-gradient(135deg,#60a5fa,#1d4ed8)' }
       ],
       bookedRanges: [{ start: '2026-12-18', end: '2026-12-21' }],
-      reviews: [
-        { author: 'Lucas M. (Genève)', stars: 5, text: 'Vue incroyable sur toute la baie au coucher du soleil.', sample: true }
-      ]
+      reviews: []
     },
     {
       id: 'L3', photo: 'https://images.unsplash.com/photo-1613977257365-aaae5a9817ff?auto=format&fit=crop&w=1200&q=80', photoFb: 'images/lieu-medellin.jpg', scene: 'hills', title: 'Villa Provenza Sky & Pool', dest: 'Medellín', price: 520, capacity: 8, alt: true,
@@ -126,9 +120,7 @@
         { title: 'Suite Panoramique El Poblado', bg: 'linear-gradient(135deg,#38bdf8,#1e3a8a)' }
       ],
       bookedRanges: [],
-      reviews: [
-        { author: 'Thomas R. (Bruxelles)', stars: 5, text: 'Emplacement parfait et sécurité totale.', sample: true }
-      ]
+      reviews: []
     },
     {
       id: 'L4', photo: 'https://images.unsplash.com/photo-1784686439459-68bba6282d95?auto=format&fit=crop&w=1200&q=80', photoFb: 'images/svc-logement.jpg', scene: 'loft', title: 'Loft Design El Poblado', dest: 'Medellín', price: 210, capacity: 4, alt: false,
@@ -139,9 +131,7 @@
         { title: 'Séjour Design & Cuisine ouverte', bg: 'linear-gradient(135deg,#14b8a6,#b91c1c)' }
       ],
       bookedRanges: [],
-      reviews: [
-        { author: 'Inès K. (Marseille)', stars: 5, text: 'Parfait pour un séjour à Medellín, proche de tous les restaurants.', sample: true }
-      ]
+      reviews: []
     },
     {
       id: 'L5', photo: 'https://images.unsplash.com/photo-1605538032432-a9f0c8d9baac?auto=format&fit=crop&w=1200&q=80', photoFb: 'images/act-6.jpg', scene: 'island', title: 'Villa Privée Isla Grande', dest: 'Îles du Rosaire', price: 780, capacity: 12, alt: true,
@@ -152,9 +142,7 @@
         { title: 'Deck Bord de Mer & Transats', bg: 'linear-gradient(135deg,#2dd4bf,#4ade80)' }
       ],
       bookedRanges: [],
-      reviews: [
-        { author: 'Antoine V. (Paris)', stars: 5, text: 'Le paradis absolu, service digne d’un palace.', sample: true }
-      ]
+      reviews: []
     },
     {
       id: 'L6', photo: 'https://images.unsplash.com/photo-1633017681597-43efd1c8afe6?auto=format&fit=crop&w=1200&q=80', photoFb: 'images/lieu-guatape.jpg', scene: 'lake', title: 'Chalet Panoramique El Peñol', dest: 'Guatapé', price: 340, capacity: 6, alt: false,
@@ -165,9 +153,7 @@
         { title: 'Terrasse Suspendue & Brasero', bg: 'linear-gradient(135deg,#3b82f6,#7c3aed)' }
       ],
       bookedRanges: [],
-      reviews: [
-        { author: 'Claire P. (Nice)', stars: 5, text: 'Réveil magique face au lac de Guatapé.', sample: true }
-      ]
+      reviews: []
     }
   ];
 
