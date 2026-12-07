@@ -66,10 +66,11 @@
   }, true);
 
   /* Diaporama animé de l'accueil */
+  const HERO_FB = ['images/lieu-colonial.jpg', 'images/act-6.jpg', 'images/lieu-guatape.jpg', 'images/act-17.jpg', 'images/lieu-medellin.jpg'];
   function renderHeroSlides() {
     const box = document.getElementById('hero-slides');
     if (!box || !catalog.HERO_SLIDES) return;
-    box.innerHTML = catalog.HERO_SLIDES.map((u, i) => `<div class="hero-slide" style="background-image:url('${esc(u)}');animation-delay:${i * 6}s,${i * 6}s"></div>`).join('');
+    box.innerHTML = catalog.HERO_SLIDES.map((u, i) => `<div class="hero-slide" style="background-image:url('${esc(u)}'),url('${HERO_FB[i % HERO_FB.length]}');animation-delay:${i * 6}s,${i * 6}s"></div>`).join('');
   }
   renderHeroSlides();
 

@@ -612,3 +612,6 @@ td small { color: var(--ink-2); }
   .hero-slide { animation: none; }
   .hero-slide:not(:first-child) { display: none; }
 }
+
+/* Filtres d'activités : ne jamais couper le texte des boutons */
+.chips .chip { flex: none; }
